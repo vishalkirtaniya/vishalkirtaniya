@@ -1,22 +1,39 @@
 # 👋 Hi, I'm Vishal Kirtaniya
 
-**Data Scientist & Analyst** with a software engineering background. I turn messy data into decisions using **Python, SQL, and machine learning**, and I build the pipelines and dashboards that make the results usable.
+**AI Engineer (LLM applications)** with a software engineering and data science background. I build backend systems around language models: prompting, structured outputs, retrieval, context management, and tool use, and I test each piece instead of trusting the demo.
 
-Before moving into data, I spent about 2 years shipping production software as a full-stack and backend developer. That's why my analysis doesn't stop at a notebook: it gets deployed.
+I spent about 2 years shipping production software as a full-stack and backend developer, then moved into data, where I turned messy data into decisions with **Python, SQL, and machine learning**. Now I'm combining both: backend engineering discipline applied to LLM systems.
 
-📍 India · 🔎 **Open to data scientist / data analyst roles**
+📍 India · 🔎 **Open to AI engineer / LLM application engineer roles**
 
 ---
 
 ## 🚀 Featured projects
 
-**📊 E-Commerce Sales & Revenue Analytics** — [Case study](https://www.vishalkirtaniya.in/work/ecom-data-analysis)
-Analyzed 100K+ transactions across 8 relational tables and found that repeat buyers (just 3% of customers) drive 2x cumulative revenue, a retention gap hidden behind healthy-looking revenue. Mapped revenue concentration across 27 Brazilian states and built a Streamlit dashboard with 5+ interactive views.
-`Python` `Pandas` `SQL` `Streamlit`
+**🤖 LLM Gateway: a backend that applies LLM engineering, stage by stage** — [Code](https://github.com/vishalkirtaniya/llm-gateway) *(in progress)*
+
+- **Prompting and reasoning:** persona and guardrail prompts with XML-tagged sections, and selectable strategies: direct, chain-of-thought, and self-consistency (majority vote over sampled answers).
+- **Structured outputs:** a two-step chain where the model reasons in free text, then returns JSON that is validated against a Pydantic schema, with a retry loop that feeds validation errors back to the model.
+- **Retrieval:** chunking, embeddings, and cosine-similarity search over a small knowledge base, with a disk cache so the index is not re-embedded on every restart.
+- **Context engineering (in progress):** token budgets per prompt component, lost-in-the-middle reordering, and conversation-history compression.
+- **Tool use (in progress):** a tool registry with schema validation, an approval gate for tools that change state, and a turn limit on the loop.
+- **Next:** wiring retrieval into the endpoint (RAG), function calling with a real model, an agent loop, plan-and-execute, memory, and failure-mode tests.
+
+What building it taught me:
+- Reasoning models spend hidden "thinking" tokens inside `max_tokens`, so a small limit returned empty answers.
+- A flag meant to switch reasoning off did nothing on the model I tested. I found that by comparing token usage, not by trusting the documentation.
+- Voting on free-text answers splits on wording, so structured fields are a better thing to compare.
+- JSON mode guarantees valid syntax, not your schema, so every response is still validated.
+
+`Python` `FastAPI` `Pydantic` `httpx` `NumPy` `OpenRouter` `uv`
 
 **📈 Technical Analysis & Backtesting System** — [Case study](https://www.vishalkirtaniya.in/work/algo-trading) · [Code](https://github.com/vishalkirtaniya/technical-analysis)
 Built FastAPI services for live market data ingestion and strategy backtesting (MACD, RSI, custom indicators) with a plugin-style architecture. Evaluated 100+ stocks on win rate, drawdown, and IRR.
 `Python` `FastAPI` `NumPy` `PostgreSQL`
+
+**📊 E-Commerce Sales & Revenue Analytics** — [Case study](https://www.vishalkirtaniya.in/work/ecom-data-analysis)
+Analyzed 100K+ transactions across 8 relational tables and found that repeat buyers (just 3% of customers) drive 2x cumulative revenue, a retention gap hidden behind healthy-looking revenue. Mapped revenue concentration across 27 Brazilian states and built a Streamlit dashboard with 5+ interactive views.
+`Python` `Pandas` `SQL` `Streamlit`
 
 👉 More projects and case studies: **[vishalkirtaniya.in/work](https://www.vishalkirtaniya.in/work)**
 
@@ -26,24 +43,25 @@ Built FastAPI services for live market data ingestion and strategy backtesting (
 
 | | |
 |---|---|
+| **LLM Engineering** | Prompt patterns, few-shot and chain-of-thought, self-consistency, structured outputs (Pydantic validation and retries), embeddings and retrieval, context management, tool calling and agent loops (learning) |
+| **Engineering** | FastAPI, async Python, httpx, REST APIs, Flask, Node.js, Git, Docker, Postman, Linux, uv |
 | **Analysis** | Python (Pandas, NumPy), SQL, EDA, Data Cleaning, Statistical Analysis |
 | **Machine Learning** | Model training, deep learning fundamentals, Scikit-learn, PyTorch (learning) |
 | **Visualization** | Streamlit, Matplotlib, Seaborn, Jupyter, Google Colab, Excel |
 | **Databases** | PostgreSQL, MySQL, SQLite, MongoDB |
-| **Engineering** | FastAPI, Flask, Node.js, REST APIs, Git, Docker, Postman, Linux |
 
 ---
 
 ## 🌱 Currently working on
-- Machine learning projects: modelling, evaluation, and deployment
-- Advanced SQL and database design for analytics at scale
-- Decision-ready dashboards and clean, production-ready data pipelines
-- Adding new end-to-end data projects to my [portfolio](https://www.vishalkirtaniya.in)
+- Finishing the context-engineering and tool-interface stages of LLM Gateway, then wiring retrieval into the endpoint (RAG)
+- Agent engineering from scratch, without frameworks: function calling, the agent loop, plan-and-execute, memory, and failure modes
+- An evaluation harness to compare reasoning strategies on accuracy, latency, and cost
+- Keeping evidence for every stage: the command, the output, and what changed
 
 ## 💞️ Open to collaborating on
-- Data analytics, visualization, and ML projects
+- LLM applications: retrieval, structured extraction, and agents
+- Backend systems where reliability, testing, and clean architecture matter
 - Finance, trading, and analytics-based systems
-- Projects where clean data, clear insight, and solid architecture matter
 
 ---
 
@@ -51,8 +69,3 @@ Built FastAPI services for live market data ingestion and strategy backtesting (
 - 📧 [vishalkirtaniyaofficial@gmail.com](mailto:vishalkirtaniyaofficial@gmail.com)
 - 🌐 [Portfolio](https://www.vishalkirtaniya.in)
 - 💼 [LinkedIn](https://www.linkedin.com/in/vishalkirtaniya)
-
----
-
-## ⚡ Fun fact
-I started as a **frontend developer**, moved into **backend engineering**, and now I'm channeling that experience into **data science**. When I'm not working with data, I'm reading manga like *Demon Slayer* and *Blue Lock*.
