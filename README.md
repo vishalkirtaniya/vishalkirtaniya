@@ -1,6 +1,6 @@
 # 👋 Hi, I'm Vishal Kirtaniya
 
-**AI Engineer (LLM applications)** with a software engineering and data science background. I build backend systems around language models: prompting, structured outputs, retrieval, context management, and tool use, and I test each piece instead of trusting the demo.
+**AI Engineer (LLM applications)** with a software engineering and data science background. I build backend systems around language models: prompting, structured outputs, retrieval, context management, tool use, and multi-agent workflows, and I test each piece instead of trusting the demo.
 
 I spent about 2 years shipping production software as a full-stack and backend developer, then moved into data, where I turned messy data into decisions with **Python, SQL, and machine learning**. Now I'm combining both: backend engineering discipline applied to LLM systems.
 
@@ -27,12 +27,20 @@ What building it taught me:
 
 `Python` `FastAPI` `Pydantic` `httpx` `NumPy` `OpenRouter` `uv`
 
+**🎙️ AI Interviewer: multi-agent mock interviews** *(in progress, phase 1)*
+A practice platform where candidates run realistic interviews at junior, mid, or senior level. Separate interviewer, evaluator, and feedback agents are coordinated by a supervisor. Answers are scored against a level-specific rubric, returned as validated structured output so scores stay consistent between sessions, and followed by feedback on what to improve.
+`Python` `LLM APIs` `Multi-agent` `Structured outputs`
+
+**📄 Resume Agent: ATS-friendly resumes tailored to each job description** — [Live (first version)](https://resume.vishalkirtaniya.in/) · [Code](https://github.com/vishalkirtaniya/custom-resume-backend) *(in progress)*
+An agent that extracts what a job description asks for and rewrites a base resume to match, using only facts already in that resume, with a verification pass and human approval before the PDF is generated. It grew out of Resume Autobot, a spaCy pipeline that generates a tailored PDF in under 2 seconds.
+`Python` `LLM APIs` `spaCy` `ReportLab`
+
 **📈 Technical Analysis & Backtesting System** — [Case study](https://www.vishalkirtaniya.in/work/algo-trading) · [Code](https://github.com/vishalkirtaniya/technical-analysis)
 Built FastAPI services for live market data ingestion and strategy backtesting (MACD, RSI, custom indicators) with a plugin-style architecture. Evaluated 100+ stocks on win rate, drawdown, and IRR.
 `Python` `FastAPI` `NumPy` `PostgreSQL`
 
 **📊 E-Commerce Sales & Revenue Analytics** — [Case study](https://www.vishalkirtaniya.in/work/ecom-data-analysis)
-Analyzed 100K+ transactions across 8 relational tables and found that repeat buyers (just 3% of customers) drive 2x cumulative revenue, a retention gap hidden behind healthy-looking revenue. Mapped revenue concentration across 27 Brazilian states and built a Streamlit dashboard with 5+ interactive views.
+Analyzed 100K+ transactions across 8 relational tables and found that repeat buyers (just 3% of customers) drive 2x cumulative revenue, a retention gap hidden behind healthy-looking revenue. Built a Streamlit dashboard with 5+ interactive views.
 `Python` `Pandas` `SQL` `Streamlit`
 
 👉 More projects and case studies: **[vishalkirtaniya.in/work](https://www.vishalkirtaniya.in/work)**
@@ -43,16 +51,18 @@ Analyzed 100K+ transactions across 8 relational tables and found that repeat buy
 
 | | |
 |---|---|
-| **LLM Engineering** | Prompt patterns, few-shot and chain-of-thought, self-consistency, structured outputs (Pydantic validation and retries), embeddings and retrieval, context management, tool calling and agent loops (learning) |
+| **LLM Engineering** | Prompt patterns, few-shot and chain-of-thought, self-consistency, structured outputs (Pydantic validation and retries), embeddings and retrieval, chunking strategies, context management, caching and cost control |
+| **Agents** | Tool and function calling, agent loops, plan-and-execute, memory (building from scratch in LLM Gateway); supervisor/worker and planner/critic/verifier patterns, human-in-the-loop, stateful graphs, observability with Langfuse, Phoenix, and Opik (studied, applying in AI Interviewer) |
 | **Engineering** | FastAPI, async Python, httpx, REST APIs, Flask, Node.js, Git, Docker, Postman, Linux, uv |
 | **Analysis** | Python (Pandas, NumPy), SQL, EDA, Data Cleaning, Statistical Analysis |
-| **Machine Learning** | Model training, deep learning fundamentals, Scikit-learn, PyTorch (learning) |
+| **Machine Learning** | Model training, deep learning fundamentals, Scikit-learn, spaCy, PyTorch (learning) |
 | **Visualization** | Streamlit, Matplotlib, Seaborn, Jupyter, Google Colab, Excel |
 | **Databases** | PostgreSQL, MySQL, SQLite, MongoDB |
 
 ---
 
 ## 🌱 Currently working on
+- Building **AI Interviewer** (phase 1) and **Resume Agent**, my two agent-based products
 - Finishing the context-engineering and tool-interface stages of LLM Gateway, then wiring retrieval into the endpoint (RAG)
 - Agent engineering from scratch, without frameworks: function calling, the agent loop, plan-and-execute, memory, and failure modes
 - An evaluation harness to compare reasoning strategies on accuracy, latency, and cost
